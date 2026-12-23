@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Voucher</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:white;font-family:Arial,sans-serif}#stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}button,a{font:inherit;cursor:pointer;touch-action:manipulation}button,.link{border:0;border-radius:12px;background:#1677ff;color:white;padding:16px 22px;font-size:20px;text-decoration:none;box-shadow:0 2px 6px #0002}#voucher{position:absolute;white-space:nowrap;max-width:94vw}#finish{display:none;text-align:center;padding:12px;width:min(94vw,650px)}iframe{display:block;width:100%;height:55vh;border:1px solid #ddd;border-radius:12px;background:white;margin-bottom:18px}#finish .link{display:inline-block}#fallback{font-size:13px;color:#555;display:block;margin-top:16px}button:focus-visible,a:focus-visible{outline:3px solid #111;outline-offset:3px}
-</style></head><body><main id="stage"><button id="voucher">click here for voucher</button><section id="finish"><iframe id="preview" title="Voucher preview" allow="fullscreen" referrerpolicy="no-referrer"></iframe><a class="link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Click here to claim voucher</a><a id="fallback" href="https://share.google/g6M5LpH1BUjcxtHqd" target="_blank" rel="noopener noreferrer">Preview not loading? Open shared content</a></section></main>
+*{box-sizing:border-box}body{margin:0;background:white;font-family:Arial,sans-serif}#stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}button,a{font:inherit;cursor:pointer;touch-action:manipulation}button,.link{border:0;border-radius:12px;background:#1677ff;color:white;padding:16px 22px;font-size:20px;text-decoration:none;box-shadow:0 2px 6px #0002}#voucher{position:absolute;white-space:nowrap;max-width:94vw}#finish{display:none;text-align:center;padding:12px;width:min(94vw,650px)}#preview{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:12px;margin-bottom:18px}#finish .link{display:inline-block}#fallback{font-size:13px;color:#555;display:block;margin-top:16px}button:focus-visible,a:focus-visible{outline:3px solid #111;outline-offset:3px}
+</style></head><body><main id="stage"><button id="voucher">click here for voucher</button><section id="finish"><img id="preview" src="picture.jpg" alt="Ha! Got em!"><a class="link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Click here to claim voucher</a></section></main>
 <script>
 const btn=document.getElementById('voucher'),finish=document.getElementById('finish');
 let count=0;
@@ -15,6 +15,6 @@ function place(){
  btn.style.left=(margin+Math.max(0,w-btn.offsetWidth-2*margin)*pos[0])+'px';
  btn.style.top=(margin+Math.max(0,h-btn.offsetHeight-2*margin)*pos[1])+'px';
 }
-btn.addEventListener('click',()=>{count++;if(count>=11){btn.style.display='none';finish.style.display='block';document.getElementById('preview').src='https://share.google/g6M5LpH1BUjcxtHqd';return}btn.style.fontSize=(20*sizes[count])+'px';btn.style.padding=(16*sizes[count])+'px '+(22*sizes[count])+'px';place()});
+btn.addEventListener('click',()=>{count++;if(count>=11){btn.style.display='none';finish.style.display='block';return}btn.style.fontSize=(20*sizes[count])+'px';btn.style.padding=(16*sizes[count])+'px '+(22*sizes[count])+'px';place()});
 window.addEventListener('resize',()=>{if(count<11)place()});place();
 </script></body></html>
